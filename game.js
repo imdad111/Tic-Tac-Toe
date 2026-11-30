@@ -105,7 +105,7 @@ const Game = (() => {
     return { start, playTurn, getCurrentPlayer };
 })();
 
-// ---------- Display module ----------
+
 const Display = (() => {
     const dialog = document.getElementById('symbolDialog');
     const boardEl = document.getElementById('gameboard');
@@ -130,7 +130,19 @@ const Display = (() => {
 
     const highlightWin = (line) => {
         line.forEach(i => cellEls[i].classList.add('win'));
+
+
+
     };
+
+
+    const disableButton=()=>{
+        cellEls.forEach(el =>{
+             el.disabled = true;
+             el.classList.add("taken");
+        })
+
+    }
 
     const clearBoard = () => {
         cellEls.forEach(el => {
@@ -182,7 +194,7 @@ const Display = (() => {
         setMessage, showTurn, renderMove, highlightWin, clearBoard,
         showBoard, showRestart, hideRestart, openDialog,
         getChosenSymbol, getNames,
-        onCellClick, onDialogClose, onRestart
+        onCellClick, onDialogClose, onRestart,disableButton
     };
 })();
 
@@ -209,8 +221,11 @@ const App = (() => {
         if (result.status === 'win') {
             Display.highlightWin(result.winLine);
             Display.setMessage(`🎉 ${result.winner.name} (${result.winner.symbol}) wins!`);
+            Display.disableButton();
         } else if (result.status === 'draw') {
             Display.setMessage("It's a draw!");
+            Display.disableButton();
+            
         } else {
             Display.showTurn(Game.getCurrentPlayer());
         }

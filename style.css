@@ -423,15 +423,24 @@ dialog p {
     }
 }
 
-/* Tablets and up */
+/* Tablets and up
+   Cell size follows window HEIGHT so the page never overflows.
+   350px = everything that isn't the board (body padding, spider space,
+   card padding, header, message, restart button, gaps).
+   If a scrollbar still shows, raise 350px to 360px. */
 @media (min-width: 768px) {
-    :root { --cell-size: 118px; --gap: 10px; }
+    :root {
+        --gap: 10px;
+        --cell-size: max(60px, min(118px, calc((100dvh - 350px) / 3)));
+    }
     main { width: min(100%, 500px); }
 }
 
 /* Large desktops */
 @media (min-width: 1200px) {
-    :root { --cell-size: 126px; }
+    :root {
+        --cell-size: max(60px, min(126px, calc((100dvh - 350px) / 3)));
+    }
     main { width: 540px; }
 }
 

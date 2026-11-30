@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main>
+        <header class="header">Tic-Tac-Toe</header>
+
+        <div class="msg">Player 1, pick your choice</div>
+
+        <dialog id="symbolDialog">
+            <form method="dialog">
+                <h2>Tic Tac Toe</h2>
+
+                <div class="field">
+                    <label for="player1Name">Player 1 name</label>
+                    <input type="text" id="player1Name" placeholder="Player 1">
+                </div>
+
+                <div class="field">
+                    <label for="player2Name">Player 2 name</label>
+                    <input type="text" id="player2Name" placeholder="Player 2">
+                </div>
+
+                <p>Player 1, pick your symbol</p>
+
+                <div class="choices">
+                    <div>
+                        <input type="radio" name="symbol" id="symX" value="X" checked>
+                        <label for="symX">X</label>
+                    </div>
+                    <div>
+                        <input type="radio" name="symbol" id="symO" value="O">
+                        <label for="symO">O</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="start-btn">Start Game</button>
+            </form>
+        </dialog>
+
+        <section id="gameboard">
+            <button class="cell" data-value="0"></button>
+            <button class="cell" data-value="1"></button>
+            <button class="cell" data-value="2"></button>
+            <button class="cell" data-value="3"></button>
+            <button class="cell" data-value="4"></button>
+            <button class="cell" data-value="5"></button>
+            <button class="cell" data-value="6"></button>
+            <button class="cell" data-value="7"></button>
+            <button class="cell" data-value="8"></button>
+        </section>
+
+        <button id="restart">Restart</button>
+    </main>
+
+    <script src="game.js"></script>
+</body>
+
+</html>
